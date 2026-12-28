@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="БРИГАДА by Roskud — One Million Coins">
+<defs>
+<linearGradient id="bg"><stop stop-color="#101721"/><stop offset="1" stop-color="#263343"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#ffac27"/><stop offset=".35" stop-color="#ffdf73"/><stop offset=".7" stop-color="#ffbf3c"/><stop offset="1" stop-color="#d47a15"/></linearGradient>
+<pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M0 42V0H42" fill="none" stroke="#fff" opacity=".055"/></pattern>
+<g id="coin"><path d="M-83 0v15a83 25 0 0 0 166 0V0" fill="url(#gold)" stroke="#874414" stroke-width="3"/><ellipse rx="83" ry="25" fill="#ffda70" stroke="#fff0b0" stroke-width="3"/><ellipse rx="66" ry="17" fill="#eda027" stroke="#c67916" stroke-width="2"/><path d="M-14 -7h28v14h-28z" fill="#ffdc72"/></g>
+</defs>
+<rect width="1200" height="300" fill="url(#bg)"/><rect width="1200" height="300" fill="url(#grid)"/><path d="M0 4H1200" stroke="#ffbb34" stroke-width="8"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold"><text x="58" y="71" font-size="24" letter-spacing="5" fill="#ffc047">ONE MILLION COINS</text><text x="50" y="190" font-size="110" letter-spacing="-4" fill="#fff">БРИГАДА</text><text x="59" y="249" font-size="29" fill="#ffbf41">by Roskud</text><text x="274" y="249" font-size="22" letter-spacing="3" fill="#c6d1de">STEAM CO-OP   /   2–4</text></g>
+<g transform="translate(965 218)"><ellipse cy="28" rx="191" ry="22" fill="#0c121c" opacity=".7"/>
+<use href="#coin" x="57" y="0"/><use href="#coin" x="57" y="-22"/><use href="#coin" x="57" y="-44"/><use href="#coin" x="57" y="-66"/><use href="#coin" x="57" y="-88"/><use href="#coin" x="57" y="-110"/><use href="#coin" x="57" y="-132"/><use href="#coin" x="57" y="-154"/><use href="#coin" x="-95" y="13"/><use href="#coin" x="-95" y="-9"/><use href="#coin" x="-95" y="-31"/><use href="#coin" x="-95" y="-53"/>
+<g transform="translate(93 -42) rotate(-17)"><circle r="71" fill="#ce7318"/><circle cx="7" r="69" fill="url(#gold)" stroke="#ffe288" stroke-width="4"/><circle cx="7" r="55" fill="#ea951f" stroke="#c67815" stroke-width="4"/><path d="M-12 -17l20 -15h11v48h13v13h-48V16H2v-28l-9 5z" fill="#ffe27a"/></g></g></svg>

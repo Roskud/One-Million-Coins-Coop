@@ -1,0 +1,43 @@
+omc_coop|omc_coop_four
+Seamless Co-op v0.4.2  (|Кооператив 0.4.3 • до 4 игроков (
+ schließt)| — закрыть)
+Steam nicht bereit.|Steam ещё не готов
+Lobby hosten (nur Freunde)|Создать лобби для друзей
+Lobby-ID eingeben:|Введите ID лобби
+Beitreten|Войти
+…oder in Steam: Freund → „Spiel beitreten“|Или выберите «Присоединиться» в Steam
+Rolle: Host|Вы хост
+Rolle: Client (Host: |Вы в гостях у (
+Lobby-ID: |ID лобби: 
+Lobby-ID kopieren|Скопировать ID лобби
+Spieler (|Игроки (
+ (du)| (вы)
+Freunde einladen (Steam-Overlay)|Пригласить друзей через Steam
+Online-Freunde:|Друзья в сети
+Einladen|Позвать
+Neu synchronisieren|Синхронизировать заново
+Lobby verlassen|Выйти из лобби
+ Spieler zeigen| Показывать игроков
+ Münz-Effekte| Эффекты монет
+ Hinweise| Уведомления
+ Geld teilen| Общие деньги
+ Skills teilen| Общие навыки
+ Fremde Bank nutzen| Использовать банк друга
+Mine: |Шахта: 
+Haufen: |Куча: 
+ Münzen (| монет (
+ Zellen)| ячеек)
+Kein Münzfeld in dieser Szene|На уровне нет монет
+Level: |Уровень: 
+Pakete in/out: |Пакеты вход/выход: 
+Co-op: HOST – Lobby offen|Хост • лобби открыто
+Lobby erstellt – Freunde über das Menü einladen|Лобби создано. Пригласите друзей через меню
+Co-op: Fehler|Ошибка подключения
+Co-op: verbunden mit |Подключение к 
+ – warte auf Sync…| • синхронизация…
+Host hat eine andere Mod-Version (|Другая версия мода у хоста (
+Versions-Mismatch|Версии мода не совпадают
+ hat „| изучил навык «
+“ gelernt – für alle freigeschaltet|» для всех
+ Skills von | навыков от 
+ übernommen| получено

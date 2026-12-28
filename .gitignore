@@ -1,0 +1,7 @@
+/out/
+*.dll
+*.exe
+*.zip
+*.log
+.vs/
+.idea/
