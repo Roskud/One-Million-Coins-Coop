@@ -203,7 +203,7 @@ public static class VaultPanel{
  GUI.matrix=Matrix4x4.Scale(new Vector3(sc,sc,1));
  GUI.BeginGroup(new Rect(16,38,390,472));
  Fill(new Rect(0,0,390,472),dark);Fill(new Rect(0,0,390,4),gold);
- Label(18,13,"БРИГАДА   /   0.4.8",18,gold);
+ Label(18,13,"БРИГАДА   /   0.4.9",18,gold);
  Label(218,15,"by Roskud",14,Color.white);
  if(Btn(330,11,43,"×"))Run("ToggleMenu");
  var id=Get<Steamworks.CSteamID>("_lobby");if(sample&&id!=Steamworks.CSteamID.Nil)Object.Destroy(sample);
@@ -262,8 +262,3 @@ public static class LobbyRules {
  default:return true;
  }}
 }
-
-
-
-
-

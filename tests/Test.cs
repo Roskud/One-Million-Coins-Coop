@@ -5,14 +5,21 @@ namespace UnityEngine{ public class Time{ public static float unscaledTime=9;}}
 namespace Steamworks{
  public enum EP2PSend{k_EP2PSendReliable}
  public enum CSteamID{Nil,Host,Guest,Other}
- public class SteamNetworking{public static byte[] msg;public static bool SendP2PPacket(CSteamID to,byte[] buf,uint size,EP2PSend mode){msg=buf;return true;}}
+ public class SteamNetworking{public static byte[] msg; public static int calls; public static CSteamID fail;public static bool SendP2PPacket(CSteamID to,byte[] buf,uint size,EP2PSend mode){calls++;msg=buf;return to!=fail;}}
  public class SteamFriends{public static string GetFriendPersonaName(CSteamID id){return id.ToString();}}
 }
 namespace GoldDigger{
  public enum SkillId{One,Two}
- public class Scene{public string id="Vault";}
+ public class Scene{public bool prototype=false;public string id="Vault";}
  public class Tree{public string Name="Test";public Tree Get(SkillId id){return this;}}
- public class GameProgressManager{
+ public class SteamService{
+ public static SteamService Instance=new SteamService();public int queued,calls;
+ public void QueueAchievements(int mask){queued|=mask;calls++;}
+}
+public class GameProgressManager{
+ public int EarnedAchievementMask;
+ public bool AchievementsEligible=true,TestingLoadoutActive=false;
+ public void RecordAchievements(int mask){if(AchievementsEligible)EarnedAchievementMask|=mask;}
  public static implicit operator bool(GameProgressManager g){return g!=null;}
  public static GameProgressManager Instance=new GameProgressManager();
  public int CompletedVaults,TotalDepositedCoins,points=1;public Scene Level=new Scene();public Tree SkillTree=new Tree();
@@ -50,5 +57,5 @@ class Session{
  Check(!TeamProgress.Receive(p,msg,ref n,who)&&n==9&&BitConverter.ToInt32(msg,5)==1021,"skill");
  }
  var old=new byte[12];old[0]=17;len=old.Length;Check(TeamProgress.Receive(p,old,ref len,CSteamID.Guest),"legacy");
+ AwardTests.Run();
  Console.WriteLine("OK direct skill packet, old requests ignored, level/credit tests");}}
-

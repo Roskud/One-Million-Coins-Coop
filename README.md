@@ -1,22 +1,23 @@
 ![Бригада by Roskud](docs/cover.svg)
 
 <p align="center">
-  <a href="https://github.com/Roskud/One-Million-Coins-Coop/releases/latest"><img alt="Download for Windows" src="https://img.shields.io/badge/DOWNLOAD-WINDOWS_x64-ffbc39?style=for-the-badge&amp;labelColor=192330"/></a>
+  <a href="https://github.com/Roskud/One-Million-Coins-Coop/releases/tag/v0.4.9"><img alt="Download for Windows" src="https://img.shields.io/badge/DOWNLOAD-WINDOWS_x64-ffbc39?style=for-the-badge&amp;labelColor=192330"/></a>
   <a href="docs/EN.md"><img alt="English guide" src="https://img.shields.io/badge/GUIDE-ENGLISH-e9eff5?style=for-the-badge&amp;labelColor=192330"/></a>
   <a href="https://github.com/Roskud/One-Million-Coins-Coop/issues"><img alt="Issues" src="https://img.shields.io/badge/BUGS-ISSUES-9cd9b6?style=for-the-badge&amp;labelColor=192330"/></a>
 </p>
 
 **Соберите миллион вместе.** «Бригада» добавляет в [One Million Coins](https://store.steampowered.com/app/5258340/One_Million_Coins/) кооператив через Steam для 2–4 игроков. Один работает лопатой, второй собирает монеты магнитом, третий сдаёт добычу. Новые навыки получает вся команда.
 
-**[Скачать установщик EXE](https://github.com/Roskud/One-Million-Coins-Coop/releases/latest/download/Brigada-0.4.8.exe)** · [Что изменилось](CHANGELOG.md) · [English instructions](docs/EN.md)
+**[Скачать установщик EXE](https://github.com/Roskud/One-Million-Coins-Coop/releases/download/v0.4.9/Brigada-0.4.9.exe)** · [Что изменилось](CHANGELOG.md) · [English instructions](docs/EN.md)
 
 > [!WARNING]
+> **Тестовая версия 0.4.9.** Установите её у всех игроков. Время уведомлений зависит от Steam. Откат сохранения не отменяет выданные в Steam достижения.
 > До первого подключения закройте игру и скопируйте папку `%USERPROFILE%\AppData\LocalLow\OyenUmiGames\One Million Coins` в отдельное место. Кооператив меняет локальный прогресс, объединяет навыки и отключает рейтинг забега для этого сохранения. Удаление мода не откатывает прогресс.
 
 ## Первый запуск
 
 1. У каждого игрока должна быть установлена игра в Steam на Windows x64. Закройте игру.
-2. Все скачивают **один и тот же EXE** из [Releases](https://github.com/Roskud/One-Million-Coins-Coop/releases/latest). Внутри есть BepInEx. Архивы Source code для игры не нужны.
+2. Все скачивают **один и тот же EXE** из [Releases](https://github.com/Roskud/One-Million-Coins-Coop/releases/tag/v0.4.9). Внутри есть BepInEx. Архивы Source code для игры не нужны.
 3. Запустите установщик и подтвердите папку с `One Million Coins.exe`. Если Steam находится на другом диске, откройте в Steam **Управление → Просмотреть локальные файлы** и выберите эту папку в установщике.
 4. Запустите игру через Steam, загрузите одинаковый уровень и нажмите **F9**. Проверьте номер версии в левом верхнем углу панели.
 
@@ -36,13 +37,13 @@
 
 - Видны движения, наклон головы и инструмент напарника.
 - Общие куча монет, счётчик сбора и сдача добычи. Включите «Использовать банк друга», чтобы сдавать монеты у его переносного банка.
-- Достижения и статистика остаются личными. Физика брошенных монет и часть временных бонусов могут отличаться.
+- Новые обычные достижения передаются всей синхронизированной команде. Достижение за скорость исключено. Статистика остаётся личной. Физика брошенных монет и часть временных бонусов могут отличаться.
 
 ## Если что-то пошло не так
 
 | Симптом | Что проверить |
 |---|---|
-| F9 не открывается | Проверьте папку установки и файл `BepInEx/LogOutput.log`. Ищите строку `0.4.8 loaded`. Клавиша меняется в `BepInEx/config/willi.omc.seamlesscoop.cfg`. |
+| F9 не открывается | Проверьте папку установки и файл `BepInEx/LogOutput.log`. Ищите строку `0.4.9 loaded`. Клавиша меняется в `BepInEx/config/willi.omc.seamlesscoop.cfg`. |
 | Не видно приглашения | Проверьте оверлей Steam или передайте ID лобби личным сообщением. |
 | Разные счётчики | Перейдите на один уровень, остановите сбор и нажмите **F9 → Синхронизация**. |
 | Не видно друга | Проверьте «Показывать игроков» и отойдите на пару метров. Вплотную к камере модель скрывается. |
@@ -55,3 +56,4 @@
 Неофициальная сборка. Проверены установка и локальные тесты сетевой логики. Полная сессия на четырёх компьютерах для этой версии ещё не проверена.
 
 [Сборка и тесты](docs/BUILD.md) · [Уведомления о библиотеках](notices/)
+

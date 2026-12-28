@@ -11,7 +11,7 @@ public static class TeamProgress {
  
  static void Tell(object p,string msg){p.GetType().GetMethod("Toast",flags).Invoke(p,new object[]{msg});}
  static string Level(GameProgressManager g){return g.Level==null?"":g.Level.id??"";}
- static bool Scoped(byte kind){return (kind>=2&&kind<=13)||kind==16;}
+ static bool Scoped(byte kind){return (kind>=2&&kind<=13)||kind==16||kind==19;}
  public static byte[] Wrap(byte[] payload){
  if(payload.Length==0||!Scoped(payload[0]))return payload;
  var g=GameProgressManager.Instance;
@@ -33,7 +33,12 @@ public static class TeamProgress {
  }
  return true;}
  if(kind!=2&&kind!=3&&vault!=current.CompletedVaults)return true;
- int pos=(int)rd.BaseStream.Position;Buffer.BlockCopy(buf,pos,buf,1,count-pos);count-=pos-1;}
+ int pos=(int)rd.BaseStream.Position;Buffer.BlockCopy(buf,pos,buf,1,count-pos);count-=pos-1;
+ if(kind==19){
+ var self=Read<CSteamID>(p,"_self");
+ bool ready=!Read<bool>(p,"_levelMismatch") && (self==Read<CSteamID>(p,"_host")||Read<bool>(p,"_clientSynced"));
+ TeamAwards.Receive(Read<CSteamID>(p,"_lobby"),self,from,ready,buf,count);
+ return true;}}
  return false;}
  return buf[0]>16;}
  static int pending,runAtCredit;
@@ -54,5 +59,6 @@ public static class TeamProgress {
  if(changed!=null){var ev=changed.GetValue(owner) as Action;if(ev!=null)ev();}
  }
 }
+
 
 

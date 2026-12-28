@@ -20,11 +20,11 @@ try {
     }
     Copy-Item "$base\BepInEx\core" "$payload\BepInEx" -Recurse
     Copy-Item "$base\BepInEx\core\Mono.Cecil.dll","$root\build\ru.txt" .
-    Copy-Item "$root\docs\Brigada-0.4.8.txt" $payload
+    Copy-Item "$root\docs\Brigada-0.4.9.txt" $payload
     Copy-Item "$root\notices" "$payload\Brigada-Notices" -Recurse
     $refs=@('Assembly-CSharp','mscorlib','System','System.Core','UnityEngine.CoreModule','UnityEngine.PhysicsModule','UnityEngine.IMGUIModule','com.rlabrecque.steamworks.net','UnityEngine.TextRenderingModule','netstandard','UnityEngine.MathematicsModule','Unity.Mathematics') | ForEach-Object {"/r:$managed\$_.dll"}
     $crew="$plugins\VaultCrew44.dll"
-    Invoke-BuildStep $csc (@('/nologo','/nostdlib','/noconfig','/target:library',"/out:$crew","$root\src\Miner.cs","$root\src\Progress.cs","$root\src\LobbyCode.cs")+$refs)
+    Invoke-BuildStep $csc (@('/nologo','/nostdlib','/noconfig','/target:library',"/out:$crew","$root\src\Miner.cs","$root\src\Progress.cs","$root\src\LobbyCode.cs","$root\src\TeamAwards.cs")+$refs)
     $source="$base\BepInEx\plugins\OMCCoop.dll"
     $version=[Reflection.AssemblyName]::GetAssemblyName($source)
     if($version.Name -ne 'OMCCoop'){throw 'Expected OMCCoop.dll'}
@@ -45,6 +45,6 @@ try {
     Copy-Item $prev "$plugins\OMCCoop.dll"
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::CreateFromDirectory($payload,"$work\data.zip")
-    Invoke-BuildStep $csc @('/nologo','/target:winexe','/r:System.IO.Compression.dll','/resource:data.zip,data.zip',"/out:$root\out\Brigada-0.4.8.exe","$root\src\Setup.cs")
+    Invoke-BuildStep $csc @('/nologo','/target:winexe','/r:System.IO.Compression.dll','/resource:data.zip,data.zip',"/out:$root\out\Brigada-0.4.9.exe","$root\src\Setup.cs")
     Write-Output $work
 }finally{Pop-Location}
