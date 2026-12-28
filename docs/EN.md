@@ -1,6 +1,6 @@
 # Brigada · by Roskud
 
-[Download the Windows installer](https://github.com/Roskud/One-Million-Coins-Coop/releases/tag/v0.4.9) · [Русская версия](../README.md)
+[Download the Windows installer](https://github.com/Roskud/One-Million-Coins-Coop/releases/latest) · [Русская версия](../README.md)
 
 An unofficial Steam co-op mod for **One Million Coins**, for two to four players. The menu is in Russian. The button names below match the game.
 
@@ -19,4 +19,3 @@ To preview the miner before joining a lobby, choose **Примерка шахт�
 To disable co-op, close the game and move `OMCCoop.dll` and `VaultCrew44.dll` out of `BepInEx/plugins`. Keep your save backup.
 
 [Report a bug](https://github.com/Roskud/One-Million-Coins-Coop/issues/new) with the mod version, level, player count, role and steps. Remove personal data and IDs from logs. A four-PC session on this version has not yet been verified.
-
