@@ -22,7 +22,7 @@ class Setup {
  using(var ms=new MemoryStream()){
  using(var s=e.Open())s.CopyTo(ms);
  if(ms.ToArray().SequenceEqual(File.ReadAllBytes(dest)))continue;}
- if(e.Name=="OMCCoop.dll"||e.Name=="VaultCrew44.dll"){backups[dest]=dest+"."+Guid.NewGuid().ToString("N")+".bak";}
+ if(e.Name=="OMCCoop.dll"||e.Name=="VaultCrew44.dll"||e.FullName.Replace('/','\\').StartsWith("Brigada-Notices\\")||e.Name.StartsWith("Brigada-")){backups[dest]=dest+"."+Guid.NewGuid().ToString("N")+".bak";}
  else throw new Exception("Обнаружен другой файл. Установка отменена без изменений.\n"+dest);
  }
  try{
