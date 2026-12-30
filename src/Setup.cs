@@ -7,7 +7,7 @@ using System.Windows.Forms;
 using System.Collections.Generic;
 using Microsoft.Win32;
 class Setup {
- const string game="One Million Coins",title="БРИГАДА 0.4.9   •   by Roskud";
+ const string game="One Million Coins",title="БРИГАДА 0.5.0   •   by Roskud";
  static bool Valid(string p){return File.Exists(Path.Combine(p,game+".exe"))&&File.Exists(Path.Combine(p,game+"_Data","Managed","Assembly-CSharp.dll"));}
  static void Install(string p){
  if(!Valid(p))throw new Exception("Выберите папку One Million Coins с игрой.");
@@ -48,8 +48,8 @@ class Setup {
  if(Valid(path))dlg.SelectedPath=path;
  if(!Valid(path)||MessageBox.Show("Установить мод сюда?\n"+path+"\nНет — выбрать другую папку.",title,MessageBoxButtons.YesNo)!=DialogResult.Yes){
  if(dlg.ShowDialog()!=DialogResult.OK)return 0;path=dlg.SelectedPath;}
- if(MessageBox.Show("Установить тестовую версию с общими достижениями? Всем нужна версия 0.4.9.\n"+path+"\n\nПеред игрой сохраните копию прогресса. При подключении вы принимаете прогресс хоста, навыки объединяются. Рейтинг забега отключается. Новые достижения команды могут сохраниться в Steam даже после отката сохранения.",title,MessageBoxButtons.OKCancel)!=DialogResult.OK)return 0;
- Install(path);MessageBox.Show("Готово! Запустите игру через Steam. На одном уровне нажмите F9 → Создать и пригласить через Steam.\nИнструкция в папке игры — Brigada-0.4.9.txt",title);return 0;}
+ if(MessageBox.Show("Установить мод «Бригада 0.5.0» сюда?\n"+path+"\n\nВсем игрокам нужна версия 0.5.0. Перед игрой сохраните копию прогресса. При подключении вы принимаете прогресс хоста, навыки и достижения объединяются. Рейтинг забега отключается.",title,MessageBoxButtons.OKCancel)!=DialogResult.OK)return 0;
+ Install(path);MessageBox.Show("Готово! Запустите игру через Steam. На одном уровне нажмите F9 → Создать и пригласить через Steam.\nИнструкция в папке игры — Brigada-0.5.0.txt",title);return 0;}
  }catch(Exception ex){if(args.Length==0)MessageBox.Show(ex.Message,title);return 1;}
  }}
 

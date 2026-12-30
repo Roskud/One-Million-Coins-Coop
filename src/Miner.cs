@@ -5,7 +5,86 @@ public class VaultMiner:MonoBehaviour{
  static Dictionary<int,Material> paints=new Dictionary<int,Material>();
  Transform torso,head,arm,other,leg,second,knee,knee2,elbow,leftElbow;
  Vector3 last; float stride,motion,aim,hit,eye=1.6f;
- const int navy=0x203042, fabric=0x394F60, rubber=0x161D25, brass=0xF59D22, steel=0x82919A, white=0xFFEAC1, glass=0x103044, leather=0x794329;
+ const int navy=0x203042, fabric=0x394F60, rubber=0x161D25, brass=0xF59D22, steel=0x82919A, white=0xFFEAC1, glass=0x103044, leather=0x794329, teal=0x245C66;
+ static GameObject _bankPrefabCache;
+ static bool _bankPrefabSearched;
+ static Transform _hopperAnchor;
+ static float _lastRemoteFx;
+ static GoldDigger.DepositMachineVisual[] _machinesCache;
+ static float _nextMachineScan;
+ static readonly System.Reflection.BindingFlags _bf=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;
+ static GameObject FindBankPrefab(){
+ if(_bankPrefabCache)return _bankPrefabCache;
+ if(_bankPrefabSearched)return null;
+ var tc=Object.FindObjectOfType<GoldDigger.ToolController>();
+ if(!tc)return null;
+ _bankPrefabSearched=true;
+ var f=typeof(GoldDigger.ToolController).GetField("pocketBankVisualPrefab",_bf);
+ if(f!=null)_bankPrefabCache=f.GetValue(tc) as GameObject;
+ return _bankPrefabCache;}
+ public static GameObject SpawnStation(object plugin,PrimitiveType type,Vector3 scale,ref Material mat,Color color,string name){
+ var prefab=FindBankPrefab();
+ if(prefab){
+ var go=Object.Instantiate(prefab);
+ go.name=name;
+ foreach(var mb in go.GetComponentsInChildren<MonoBehaviour>(true))mb.enabled=false;
+ foreach(var col in go.GetComponentsInChildren<Collider>(true))col.enabled=false;
+ go.SetActive(true);
+ return go;}
+ var root=new GameObject(name);
+ Part(root.transform,rubber,0,.04f,0,.64f,.08f,.54f);
+ Part(root.transform,teal,0,.28f,0,.58f,.44f,.48f);
+ Part(root.transform,steel,0,.28f,.245f,.36f,.24f,.04f);
+ Part(root.transform,brass,0,.56f,0,.72f,.1f,.72f,1);
+ Part(root.transform,brass,0,.52f,0,.46f,.08f,.46f,2);
+ Part(root.transform,white,.22f,.38f,.25f,.06f,.06f,.06f,2);
+ for(int i=-1;i<=1;i+=2)Part(root.transform,rubber,i*.28f,.05f,0,.14f,.1f,.58f);
+ return root;}
+ public static void NotifyRemoteDeposit(object plugin,Steamworks.CSteamID from,int amount){
+ if(amount<=0)return;
+ try{
+ float now=Time.unscaledTime;
+ if(_machinesCache==null||now>=_nextMachineScan){
+ _machinesCache=Object.FindObjectsOfType<GoldDigger.DepositMachineVisual>();
+ _nextMachineScan=now+2f;}
+ GoldDigger.DepositMachineVisual mainVis=null;
+ if(_machinesCache!=null){
+ var onCoins=typeof(GoldDigger.DepositMachineVisual).GetMethod("OnCoinsTransferred",_bf);
+ var machField=typeof(GoldDigger.DepositMachineVisual).GetField("machine",_bf);
+ foreach(var v in _machinesCache){
+ if(!v||!v.isActiveAndEnabled||!v.Model)continue;
+ if(!mainVis)mainVis=v;
+ var mach=machField!=null?machField.GetValue(v) as GoldDigger.DepositMachine:null;
+ if(mach&&mach.IsUnlocked){mainVis=v;if(onCoins!=null)onCoins.Invoke(v,new object[]{amount});}}}
+ if(now-_lastRemoteFx<0.12f)return;
+ _lastRemoteFx=now;
+ if(plugin==null||!mainVis)return;
+ var poolField=plugin.GetType().GetField("_coinPool",_bf);
+ var pool=poolField!=null?poolField.GetValue(plugin) as GoldDigger.CosmeticCoinPool:null;
+ if(!pool)return;
+ var remotesField=plugin.GetType().GetField("_remotes",_bf);
+ var dict=remotesField!=null?remotesField.GetValue(plugin) as System.Collections.IDictionary:null;
+ Vector3 start=Vector3.zero;bool haveStart=false;
+ if(dict!=null&&dict.Contains(from.m_SteamID)){
+ var rp=dict[from.m_SteamID];
+ if(rp!=null){
+ var rt=rp.GetType();
+ var stActive=(bool)rt.GetField("StationActive",_bf).GetValue(rp);
+ var stObj=rt.GetField("Station",_bf).GetValue(rp) as GameObject;
+ var blob=rt.GetField("Blob",_bf).GetValue(rp) as GameObject;
+ if(stActive&&stObj&&stObj.activeSelf&&blob&&Vector3.Distance(blob.transform.position,stObj.transform.position)<4f){
+ start=stObj.transform.position+Vector3.up*0.65f;haveStart=true;}
+ else if(blob&&blob.activeSelf){start=blob.transform.position+Vector3.up*0.2f;haveStart=true;}}}
+ Vector3 lip;
+ if(!mainVis.TryGetHopperLip(out lip))lip=mainVis.Model.transform.position+Vector3.up*1.2f;
+ if(!haveStart)return;
+ if(!_hopperAnchor){_hopperAnchor=new GameObject("VaultRemoteDepositAnchor").transform;}
+ _hopperAnchor.position=lip;
+ int burst=Mathf.Clamp(amount/50+1,1,3);
+ for(int k=0;k<burst;k++){
+ Vector3 offset=new Vector3((k-1)*0.08f,k*0.04f,0);
+ pool.FlyCoin(start+offset,Quaternion.identity,_hopperAnchor,(GoldDigger.ToolId)0,0.42f,null,false,null,null);}
+ }catch(System.Exception){}}
  static Material Paint(int rgb){
  Material m;if(paints.TryGetValue(rgb,out m))return m;
  m=new Material(Shader.Find("Universal Render Pipeline/Lit")??Shader.Find("Universal Render Pipeline/Simple Lit")??Shader.Find("Standard")??Shader.Find("Sprites/Default"));
@@ -170,6 +249,70 @@ public static class VaultPanel{
  display=VaultMiner.Equip(sample,sampleTool,src,display);}
 
  static bool details,invite;
+ static Dictionary<string,float> toastBorn=new Dictionary<string,float>();
+ static GUIStyle toastTagStyle,toastBodyStyle;
+ static Color ToastAccent(string msg,out string tag){
+ string s=(msg??"").ToLowerInvariant();
+ if(s.Contains("навык")||s.Contains("изучил")||s.Contains("прокач")||s.Contains("skill")){tag="НАВЫК КОМАНДЫ";return new Color(1f,.74f,.25f);}
+ if(s.Contains("достиж")||s.Contains("миллион")||s.Contains("последн")){tag="ДОСТИЖЕНИЕ";return new Color(.30f,.85f,.54f);}
+ if(s.Contains("разные")||s.Contains("ошиб")||s.Contains("не удалось")||s.Contains("отключ")||s.Contains("вниман")){tag="ВНИМАНИЕ";return new Color(1f,.42f,.42f);}
+ if(s.Contains("лобби")||s.Contains("игре")||s.Contains("вышел")||s.Contains("хост")||s.Contains("синхрон")||s.Contains("приглаш")||s.Contains("подключ")){tag="КОМАНДА";return new Color(.35f,.71f,1f);}
+ tag="БРИГАДА";return new Color(1f,.74f,.25f);}
+ public static void DrawToasts(object p){
+ if(p==null)return;
+ var f=p.GetType().GetField("_toasts",flags);if(f==null)return;
+ var list=f.GetValue(p) as List<KeyValuePair<float,string>>;
+ if(list==null)return;
+ float now=Time.unscaledTime;
+ list.RemoveAll(t=>t.Key<now);
+ if(list.Count==0){if(toastBorn.Count>0)toastBorn.Clear();return;}
+ if(toastTagStyle==null){
+ toastTagStyle=new GUIStyle(GUI.skin.label);toastTagStyle.fontSize=11;toastTagStyle.fontStyle=FontStyle.Bold;toastTagStyle.richText=false;toastTagStyle.alignment=TextAnchor.MiddleLeft;
+ toastTagStyle.padding=new RectOffset(0,0,0,0);
+ toastBodyStyle=new GUIStyle(GUI.skin.label);toastBodyStyle.fontSize=16;toastBodyStyle.fontStyle=FontStyle.Bold;toastBodyStyle.wordWrap=true;toastBodyStyle.richText=false;toastBodyStyle.alignment=TextAnchor.MiddleLeft;
+ toastBodyStyle.padding=new RectOffset(0,0,0,0);}
+ float sc=Mathf.Clamp(Screen.height/1080f,.85f,1.2f);
+ var oldMat=GUI.matrix;var oldCol=GUI.color;
+ GUI.matrix=Matrix4x4.Scale(new Vector3(sc,sc,1));
+ float vh=Screen.height/sc;
+ int start=Mathf.Max(0,list.Count-5);
+ float cardW=368f,padL=18f,padR=14f,gap=10f;
+ var heights=new float[list.Count-start];
+ float totalH=0f;
+ for(int i=start;i<list.Count;i++){
+ float th=toastBodyStyle.CalcHeight(new GUIContent(list[i].Value??""),cardW-padL-padR);
+ heights[i-start]=Mathf.Max(58f,th+32f);
+ totalH+=heights[i-start]+(i>start?gap:0f);}
+ float y=Mathf.Clamp(vh*0.42f-totalH*0.5f,44f,vh-totalH-90f);
+ bool menuOpen=false;var mf=p.GetType().GetField("_menuOpen",flags);if(mf!=null)menuOpen=(bool)mf.GetValue(p);
+ float baseX=menuOpen?424f:20f;
+ for(int i=start;i<list.Count;i++){
+ var item=list[i];string msg=item.Value??"";
+ float remain=item.Key-now;
+ string key=item.Key.ToString("F2")+"|"+msg;
+ float born;if(!toastBorn.TryGetValue(key,out born)){born=now;toastBorn[key]=born;}
+ float age=now-born;
+ float enter=Mathf.Clamp01(age/0.22f);
+ float ease=1f-(1f-enter)*(1f-enter)*(1f-enter);
+ float fade=Mathf.Clamp01(remain/0.8f);
+ float alpha=Mathf.Min(ease,fade);
+ float x=baseX-(1f-ease)*52f;
+ float h=heights[i-start];
+ string tag;Color accent=ToastAccent(msg,out tag);
+ GUI.color=Color.white;
+ Fill(new Rect(x,y,cardW,h),new Color(.055f,.075f,.106f,.92f*alpha));
+ Fill(new Rect(x,y,cardW,1f),new Color(1f,1f,1f,.09f*alpha));
+ Fill(new Rect(x,y+h-1f,cardW,1f),new Color(1f,1f,1f,.07f*alpha));
+ Fill(new Rect(x+cardW-1f,y,1f,h),new Color(1f,1f,1f,.07f*alpha));
+ Fill(new Rect(x,y,5f,h),new Color(accent.r,accent.g,accent.b,alpha));
+ float life=Mathf.Max(1f,item.Key-born);
+ Fill(new Rect(x+5f,y+h-3f,(cardW-5f)*Mathf.Clamp01(remain/life),3f),new Color(accent.r,accent.g,accent.b,.72f*alpha));
+ toastTagStyle.normal.textColor=new Color(accent.r,accent.g,accent.b,alpha);
+ GUI.Label(new Rect(x+padL,y+6f,cardW-padL-padR,16f),tag,toastTagStyle);
+ toastBodyStyle.normal.textColor=new Color(.96f,.97f,.99f,alpha);
+ GUI.Label(new Rect(x+padL,y+22f,cardW-padL-padR,h-28f),msg,toastBodyStyle);
+ y+=h+gap;}
+ GUI.matrix=oldMat;GUI.color=oldCol;}
  static string code="",notice="";
  static float until,wait;
  static object plugin;
@@ -203,7 +346,7 @@ public static class VaultPanel{
  GUI.matrix=Matrix4x4.Scale(new Vector3(sc,sc,1));
  GUI.BeginGroup(new Rect(16,38,390,472));
  Fill(new Rect(0,0,390,472),dark);Fill(new Rect(0,0,390,4),gold);
- Label(18,13,"БРИГАДА   /   0.4.9",18,gold);
+ Label(18,13,"БРИГАДА   /   0.5.0",18,gold);
  Label(218,15,"by Roskud",14,Color.white);
  if(Btn(330,11,43,"×"))Run("ToggleMenu");
  var id=Get<Steamworks.CSteamID>("_lobby");if(sample&&id!=Steamworks.CSteamID.Nil)Object.Destroy(sample);

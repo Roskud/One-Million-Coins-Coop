@@ -12,7 +12,7 @@ An unofficial Steam co-op mod for **One Million Coins**, for two to four players
 4. **Guests** — accept the invite via **Shift + Tab**. If the overlay is off, the host can copy the lobby ID with **Скопировать ID**. Guests choose **Вставить** (Paste), then **Войти** (Join).
 5. Wait for sync. Under **Список друзей и настройки** (Friends and settings), enable **Общие навыки** (Shared skills) and **Общие деньги** (Shared money) on each PC.
 
-Everyone can unlock skills directly. Avoid spending the last shared point simultaneously. If counts differ, stop collecting and choose **Синхронизация** on the same level. In 0.4.9, synced teammates share newly earned achievements except the timed leaderboard achievement. Steam notification times vary. Restoring a save does not undo Steam unlocks. Statistics remain personal. Thrown coins and some temporary bonuses can differ.
+Everyone can unlock skills directly. Avoid spending the last shared point simultaneously. If counts differ, stop collecting and choose **Синхронизация** on the same level. In 0.5.0, synced teammates share newly earned achievements (except the timed leaderboard achievement), can deposit coins simultaneously, see real Pocket Bank models instead of blue cubes, see deposit animations when teammates turn in coins, and get redesigned left-side notification cards for team upgrades and events. Steam notification times vary. Restoring a save does not undo Steam unlocks. Statistics remain personal. Thrown coins and some temporary bonuses can differ.
 
 To preview the miner before joining a lobby, choose **Примерка шахтёра**. Use **Далее** to switch tools and **Поворот** to rotate.
 
